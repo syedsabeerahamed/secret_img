@@ -145,7 +145,10 @@ import fs from 'fs/promises';
 import path from 'path';
 import Jimp from 'jimp';
 import crypto from 'crypto';
-require('dotenv').config();
+import dotenv from "dotenv";
+
+// Load environment variables from .env file
+dotenv.config();
 const app = express();
 app.use(cors());
 app.use(express.json());
