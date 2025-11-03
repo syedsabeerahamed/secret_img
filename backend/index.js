@@ -145,7 +145,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import Jimp from 'jimp';
 import crypto from 'crypto';
-
+require('dotenv').config();
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -154,7 +154,9 @@ const UPLOADS = './uploads';
 await fs.mkdir(UPLOADS, { recursive: true });
 
 const upload = multer({ dest: UPLOADS });
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+// app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
 
 // ===== Utility: AES Encryption / Decryption =====
 function encryptMessage(message, passphrase) {
